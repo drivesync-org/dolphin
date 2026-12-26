@@ -1,69 +1,97 @@
 # DriveSync for Dolphin
 
-Two KDE Frameworks 6 plugins integrate [DriveSync](https://github.com/drivesync-org/drivesync)
-with Dolphin. The overlay plugin marks synchronized, checking, syncing,
-pending and problem states. Online-only files show a blue cloud unless the installed DriveSync MIME icon already includes one. Dropbox Paper and Google Drive web links retain their native link icons without cloud or download overlays. The context menu opens the account or its diagnostics
-for a single local item in a managed folder. Nested folders use the closest root.
+See the status of your synchronized files without leaving the KDE Plasma file manager.
 
-With **Show Service Logos on Folders** enabled, the optional Dolphin 26.12.0
-adapter changes only the in-memory icon of a synchronized root. It preserves
-custom icons and never writes a `.directory` file. If you previously used the
-file-based plugin, remove only its unchanged `.directory` files marked with
-`X-DriveSync-Dolphin=true`. Check any cloud deletion prompt before approving it.
+This optional extension connects Dolphin to [DriveSync](https://drivesync-org.github.io/).
 
-Start DriveSync and enable **Share Synchronization Details** to publish local paths.
-This setting makes those paths readable by other applications on the session bus.
-With sharing off or DriveSync stopped, the plugins show no actions or emblems.
-The plugins use the production [Files1 API](https://github.com/drivesync-org/drivesync/blob/main/docs/DBUS_API.md#files1)
-and never start the sync engine. File queries run asynchronously in batches of up
-to 256, with subsequent updates delivered by signals.
+<img src="docs/images/folders.png" alt="Three DriveSync folders in Dolphin: two with the Google Drive logo and one with the Dropbox logo, each with an icon that shows its status" width="700">
 
-## Build and install
+## What it does
 
-For Fedora RPMs, run `make rpm` or `bash scripts/build.sh fedora 45`. See [package builds](docs/BUILD.md) for other targets and releases.
+- Shows the logo of Google Drive or Dropbox on your synchronized folders.
+- Shows on each file what is synchronized, in progress, only online or in need of attention.
+- Opens the account in DriveSync, or its problems, from the menu of a file or folder.
 
-Requires CMake 3.22+, a C++17 compiler, extra-cmake-modules, Qt 6 Widgets and
-D-Bus, KF6 KIO and CoreAddons development packages.
+DriveSync keeps synchronizing your files with or without the extension.
 
-For centered logos, add `-DDOLPHIN_SOURCE_DIR=/path/to/dolphin-26.12.0`
-to the configure command, pointing to the [Dolphin source tree](https://github.com/KDE/dolphin/tree/v26.12.0).
-This requires C++20, KF6 I18n headers and the matching Dolphin private library.
-Other releases retain the standard KIO status overlays and menu without loading
-the private adapter. Recheck the model API before supporting a new release.
+## Requirements
+
+- Dolphin for KDE Plasma 6
+- DriveSync 0.1.4 or later, installed as a Flatpak
+
+The logos on the folders need Dolphin 26.12.0. With other versions, the status icons and the
+menu still work.
+
+## Install
+
+### Fedora 44 and 45
 
 ```sh
-cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
-sudo cmake --install build
+sudo dnf copr enable rafatosta/drivesync
+sudo dnf install drivesync-dolphin
 ```
 
-Restart Dolphin after installation. For a temporary preview without installing,
-put the two modules in the following layout and launch a fresh Dolphin process
-with the parent directory on the Qt plugin path.
+Then [turn on the details](#turn-on-the-details). You can also download the package from the
+[releases page](https://github.com/drivesync-org/dolphin/releases/latest).
 
-```sh
-for status in remote download syncing; do
-    install -Dm644 "icons/$status-22.svg" "$HOME/.local/share/icons/hicolor/scalable/emblems/emblem-drivesync-$status.svg"
-done
-for provider in dropbox google onedrive; do
-    install -Dm644 "icons/$provider.svg" "$HOME/.local/share/icons/hicolor/scalable/places/drivesync-folder-$provider.svg"
-done
-mkdir -p build/preview/kf6/{overlayicon,kfileitemaction}
-if test -f build/folders-26.12.0.so; then
-    install -Dm755 build/folders-26.12.0.so build/preview/drivesync/folders-26.12.0.so
-fi
-cp build/drivesyncoverlay.so build/preview/kf6/overlayicon/
-cp build/drivesyncactions.so build/preview/kf6/kfileitemaction/
-QT_PLUGIN_PATH="$PWD/build/preview${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}" dolphin --new-window
-```
+### Other distributions
 
-## Integration test
+There are no packages for other distributions yet, but you can
+[build it from source](docs/BUILD.md#build-from-source).
 
-Install dbus-run-session, Python 3, dbus-python and PyGObject. The test loads
-both modules on an isolated session bus with a simulated Files1 service.
+## Turn on the details
 
-```sh
-cmake -S . -B build -DBUILD_TESTING=ON
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-```
+1. Open DriveSync and turn on **Share Synchronization Details** under
+   **Preferences → Desktop Integration**. This also lets other apps in your session see
+   file names and local folder paths.
+2. Close all Dolphin windows and open it again.
+
+If you prefer plain folders, turn off **Show Service Logos on Folders** in the same place.
+
+## What the icons mean
+
+<img src="docs/images/files.png" alt="A synchronized folder in Dolphin with five items: two synchronized, one with a problem, one synchronizing and one only online" width="700">
+
+- **Green check:** synchronized.
+- **Blue arrows:** synchronizing.
+- **Blue download arrow:** downloading.
+- **Cloud:** only online. It takes up no space until you open it.
+- **Red cross:** needs your attention. Open the menu of the file to see the problem.
+- **Warning sign:** waiting to be synchronized.
+- **Information sign:** being checked.
+
+## Files on demand
+
+Open a file that is only online and follow the download on its icon:
+
+<img src="docs/images/on-demand.gif" alt="A video with a cloud icon is opened in Dolphin, shows a download arrow and then becomes a normal file with a green check" width="700">
+
+## DriveSync in the menu
+
+Right-click one synchronized file or folder:
+
+- **Open in DriveSync** opens its account.
+- **Show problems in DriveSync** opens the problems of that account.
+
+<img src="docs/images/menu.png" alt="The menu of a synchronized folder in Dolphin, with the options Open in DriveSync and Show problems in DriveSync" width="350">
+
+## Update
+
+On Fedora, run `sudo dnf upgrade`. Then close all Dolphin windows and open it again.
+
+## Remove
+
+On Fedora, run `sudo dnf remove drivesync-dolphin`. DriveSync and your files are not affected.
+
+## Something not working?
+
+- **No icons and no menu options:** check that DriveSync is running and that
+  **Share Synchronization Details** is on, then close Dolphin and open it again.
+- **No logos on the folders:** check that `dolphin --version` shows 26.12.0 and that
+  **Show Service Logos on Folders** is on. Folders with an icon you chose keep that icon.
+
+If the problem continues, [open an issue](https://github.com/drivesync-org/dolphin/issues).
+
+## License
+
+[GPL-3.0 or later](LICENSE)
