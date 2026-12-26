@@ -34,13 +34,15 @@ if(BUILD_TESTING)
     set_tests_properties(integration PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 15)
 endif()
 
-foreach(size 8 16 22)
-    install(FILES icons/remote-${size}.svg
-        DESTINATION "${KDE_INSTALL_ICONDIR}/hicolor/${size}x${size}/emblems"
-        RENAME emblem-drivesync-remote.svg)
+foreach(status remote download syncing)
+    foreach(size 8 16 22)
+        install(FILES icons/${status}-${size}.svg
+            DESTINATION "${KDE_INSTALL_ICONDIR}/hicolor/${size}x${size}/emblems"
+            RENAME emblem-drivesync-${status}.svg)
+    endforeach()
+    install(FILES icons/${status}-22.svg DESTINATION "${KDE_INSTALL_ICONDIR}/hicolor/scalable/emblems"
+        RENAME emblem-drivesync-${status}.svg)
 endforeach()
-install(FILES icons/remote-22.svg DESTINATION "${KDE_INSTALL_ICONDIR}/hicolor/scalable/emblems"
-    RENAME emblem-drivesync-remote.svg)
 
 foreach(provider dropbox google onedrive)
     install(FILES icons/${provider}.svg DESTINATION "${KDE_INSTALL_ICONDIR}/hicolor/scalable/places"

@@ -42,7 +42,9 @@ put the two modules in the following layout and launch a fresh Dolphin process
 with the parent directory on the Qt plugin path.
 
 ```sh
-install -Dm644 icons/remote-22.svg "$HOME/.local/share/icons/hicolor/scalable/emblems/emblem-drivesync-remote.svg"
+for status in remote download syncing; do
+    install -Dm644 "icons/$status-22.svg" "$HOME/.local/share/icons/hicolor/scalable/emblems/emblem-drivesync-$status.svg"
+done
 for provider in dropbox google onedrive; do
     install -Dm644 "icons/$provider.svg" "$HOME/.local/share/icons/hicolor/scalable/places/drivesync-folder-$provider.svg"
 done

@@ -53,7 +53,8 @@ class Files(dbus.service.Object):
         assert path == root
         if command == 'open':
             self.RootProvidersChanged(2, {})
-            self.FileStatesChanged(1, [(root + "/a", "conflict", "remote-only", -1.),
+            self.FileStatesChanged(1, [(root + "/a1", "syncing", "remote-only", 0.42),
+                                       (root + "/a", "conflict", "remote-only", -1.),
                                        (root + "/a0", "syncing", "not-applicable", -1.)])
         elif command == 'problems':
             self.shared = False

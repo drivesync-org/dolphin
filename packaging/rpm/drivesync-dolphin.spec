@@ -44,7 +44,7 @@ python3 -m unittest discover -s tests
 %doc README.md docs/BUILD.md
 %{_libdir}/qt6/plugins/kf6/overlayicon/drivesyncoverlay.so
 %{_libdir}/qt6/plugins/kf6/kfileitemaction/drivesyncactions.so
-%{_datadir}/icons/hicolor/*/emblems/emblem-drivesync-remote.svg
+%{_datadir}/icons/hicolor/*/emblems/emblem-drivesync-*.svg
 %{_datadir}/icons/hicolor/scalable/places/drivesync-folder-*.svg
 %{_datadir}/metainfo/com.rtosta.DriveSync.Dolphin.metainfo.xml
 %{_datadir}/icons/hicolor/scalable/apps/com.rtosta.DriveSync.Dolphin.svg

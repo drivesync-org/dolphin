@@ -14,7 +14,10 @@ static QStringList emblem(const QString &path, const QString &state, const QStri
 {
     if (state == "attention" || state == "conflict") return {"emblem-error"};
     if (state == "pending") return {"emblem-warning"};
-    if (state == "syncing") return {"emblem-synchronizing-symbolic"};
+    if (state == "syncing") {
+        if (availability == "remote-only") return {"emblem-drivesync-download"};
+        return {"emblem-drivesync-syncing"};
+    }
     if (state == "checking") return {"emblem-information"};
     if (availability == "remote-only") {
         // Never open an on-demand file to detect its type.

@@ -49,7 +49,8 @@ int main(int argc, char **argv)
             ++stage;
         } else if (stage == 1 && !metadata.exists() && icons->getOverlays(root) == QStringList{"emblem-success"}
                    && icons->getOverlays(file).contains("emblem-error")
-                   && icons->getOverlays(QUrl::fromLocalFile(file.toLocalFile() + "0")).contains("emblem-synchronizing-symbolic")) {
+                   && icons->getOverlays(QUrl::fromLocalFile(file.toLocalFile() + "1")) == QStringList{"emblem-drivesync-download"}
+                   && icons->getOverlays(QUrl::fromLocalFile(file.toLocalFile() + "0")).contains("emblem-drivesync-syncing")) {
             items(root).last()->trigger();
             ++stage;
         } else if (stage == 2 && icons->getOverlays(file).isEmpty()
