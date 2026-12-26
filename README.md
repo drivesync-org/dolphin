@@ -20,6 +20,8 @@ to 256, with subsequent updates delivered by signals.
 
 ## Build and install
 
+For Fedora RPMs, run `make rpm` or `bash scripts/build.sh fedora 45`. See [package builds](docs/BUILD.md) for other targets and releases.
+
 Requires CMake 3.22+, a C++17 compiler, extra-cmake-modules, Qt 6 Widgets and
 D-Bus, KF6 KIO and CoreAddons development packages.
 

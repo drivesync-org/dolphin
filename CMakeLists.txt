@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.22)
-project(drivesync-dolphin VERSION 0.1 LANGUAGES CXX)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" DRIVESYNC_VERSION LIMIT_COUNT 1)
+string(REGEX MATCH "^[0-9]+[.][0-9]+[.][0-9]+" DRIVESYNC_NUMERIC_VERSION "${DRIVESYNC_VERSION}")
+project(drivesync-dolphin VERSION "${DRIVESYNC_NUMERIC_VERSION}" LANGUAGES CXX)
 
 find_package(ECM 6.0 REQUIRED NO_MODULE)
 list(APPEND CMAKE_MODULE_PATH "${ECM_MODULE_PATH}")
@@ -65,3 +67,6 @@ if(DOLPHIN_SOURCE_DIR)
     set_target_properties(drivesyncfolders PROPERTIES PREFIX "" OUTPUT_NAME "folders-26.12.0")
     install(TARGETS drivesyncfolders DESTINATION "${KDE_INSTALL_PLUGINDIR}/drivesync")
 endif()
+
+install(FILES data/com.rtosta.DriveSync.Dolphin.metainfo.xml DESTINATION "${KDE_INSTALL_METAINFODIR}")
+install(FILES data/icons/hicolor/scalable/apps/com.rtosta.DriveSync.Dolphin.svg DESTINATION "${KDE_INSTALL_ICONDIR}/hicolor/scalable/apps")

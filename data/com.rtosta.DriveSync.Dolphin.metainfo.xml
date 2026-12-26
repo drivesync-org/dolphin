@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>com.rtosta.DriveSync.Dolphin</id>
+  <extends>org.kde.dolphin</extends>
+  <icon type="stock">com.rtosta.DriveSync.Dolphin</icon>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>DriveSync for Dolphin</name>
+  <summary>See synchronization status and open DriveSync from Dolphin</summary>
+  <description>
+    <p>Check file and folder synchronization in Dolphin and open account diagnostics from the context menu.</p>
+  </description>
+  <url type="homepage">https://github.com/drivesync-org/dolphin</url>
+  <releases>
+    <release version="0.1.0" date="2026-12-26" type="stable"/>
+  </releases>
+</component>
