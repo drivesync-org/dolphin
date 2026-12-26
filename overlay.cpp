@@ -5,6 +5,7 @@
 #include <QDBusArgument>
 #include <QDBusPendingCallWatcher>
 #include <QDBusServiceWatcher>
+#include <QFileInfo>
 #include <QIcon>
 #include <QMimeDatabase>
 #include <QSet>
@@ -14,6 +15,15 @@ static QStringList emblem(const QString &path, const QString &state, const QStri
 {
     if (state == "attention" || state == "conflict") return {"emblem-error"};
     if (state == "pending") return {"emblem-warning"};
+    // Files1 also reports web links as remote-only. Their MIME icon already
+    // denotes navigation, and opening them does not download file contents.
+    if (!root && availability == "remote-only") {
+        static const QSet<QString> links = {
+            "dspaper", "dspapert", "dsdbxdoc", "dsweb",
+            "dsgdoc", "dsgdraw", "dsgform", "dsgslides", "dsgsheet"
+        };
+        if (links.contains(QFileInfo(path).suffix().toLower())) return {};
+    }
     if (state == "syncing") {
         if (availability == "remote-only") return {"emblem-drivesync-download"};
         return {"emblem-drivesync-syncing"};

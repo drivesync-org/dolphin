@@ -27,6 +27,10 @@ int main(int argc, char **argv)
     };
     if (!items(QUrl::fromLocalFile(root.toLocalFile() + "2")).isEmpty() ||
         !items(QUrl("sftp://example.org/tmp/Drive Sync")).isEmpty()) return 1;
+    const auto paper = QUrl::fromLocalFile(root.toLocalFile() + "/paper.dspaper");
+    const auto document = QUrl::fromLocalFile(root.toLocalFile() + "/document.dsgdoc");
+    icons->getOverlays(paper);
+    icons->getOverlays(document);
     icons->getOverlays(root);
     icons->getOverlays(file);
     for (int i = 0; i < 520; ++i)
@@ -51,6 +55,8 @@ int main(int argc, char **argv)
                    && icons->getOverlays(file).contains("emblem-error")
                    && icons->getOverlays(QUrl::fromLocalFile(file.toLocalFile() + "1")) == QStringList{"emblem-drivesync-download"}
                    && icons->getOverlays(QUrl::fromLocalFile(file.toLocalFile() + "0")).contains("emblem-drivesync-syncing")) {
+            if (!icons->getOverlays(paper).isEmpty() || !icons->getOverlays(document).isEmpty())
+                qFatal("Web links must not show cloud or download emblems");
             items(root).last()->trigger();
             ++stage;
         } else if (stage == 2 && icons->getOverlays(file).isEmpty()

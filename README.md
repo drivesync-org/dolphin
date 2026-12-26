@@ -2,7 +2,7 @@
 
 Two KDE Frameworks 6 plugins integrate [DriveSync](https://github.com/drivesync-org/drivesync)
 with Dolphin. The overlay plugin marks synchronized, checking, syncing,
-pending and problem states. Online-only files show a blue cloud unless the installed DriveSync MIME icon already includes one. The context menu opens the account or its diagnostics
+pending and problem states. Online-only files show a blue cloud unless the installed DriveSync MIME icon already includes one. Dropbox Paper and Google Drive web links retain their native link icons without cloud or download overlays. The context menu opens the account or its diagnostics
 for a single local item in a managed folder. Nested folders use the closest root.
 
 With **Show Service Logos on Folders** enabled, the optional Dolphin 26.12.0

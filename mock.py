@@ -53,7 +53,8 @@ class Files(dbus.service.Object):
         assert path == root
         if command == 'open':
             self.RootProvidersChanged(2, {})
-            self.FileStatesChanged(1, [(root + "/a1", "syncing", "remote-only", 0.42),
+            self.FileStatesChanged(1, [(root + "/paper.dspaper", "syncing", "remote-only", -1.),
+                                       (root + "/a1", "syncing", "remote-only", 0.42),
                                        (root + "/a", "conflict", "remote-only", -1.),
                                        (root + "/a0", "syncing", "not-applicable", -1.)])
         elif command == 'problems':
@@ -75,4 +76,4 @@ def wait_for_child():
 
 GLib.timeout_add(50, wait_for_child)
 loop.run()
-sys.exit(int(child.returncode != 0 or service.shared or len(service.observed) != 521))
+sys.exit(int(child.returncode != 0 or service.shared or len(service.observed) != 523))
