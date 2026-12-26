@@ -1,0 +1,6 @@
+{
+    "KPlugin": {
+        "Name": "DriveSync",
+        "MimeTypes": ["application/octet-stream", "inode/directory"]
+    }
+}
